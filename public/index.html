@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahesh | Portfolio</title>
+  <meta name="description" content="Mahesh portfolio showcasing AI, machine learning, data science, and web projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <!-- Particle background canvas for the animated hero section -->
+  <canvas id="particles"></canvas>
+  <header class="header">
+    <nav class="navbar container">
+      <a href="#home" class="logo">Mahesh<span>.</span></a>
+      <button class="menu-toggle" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero container">
+      <div class="hero-content reveal">
+        <p class="eyebrow">Hello 👋</p>
+        <h1>I’m <span class="gradient-text"></br>Doddimidi Mahesh</span></h1>
+        <div class="typing-line">
+          <span id="typed-text"></span>
+          <span class="cursor">|</span>
+        </div>
+        <p class="hero-description">
+          I build AI-powered applications, machine learning solutions, data analytics dashboards, and modern web experiences.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/resume/resume.pdf" download>Download Resume</a>
+          <a class="btn btn-secondary" href="#projects">View Projects</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:mahesh@example.com">Email</a>
+        </div>
+      </div>
+      <div class="hero-image reveal">
+        <img src="/images/profile.png" alt="Mahesh portrait illustration" />
+      </div>
+    </section>
+
+    <section id="about" class="section container reveal">
+      <div class="section-heading">
+        <p class="eyebrow">About Me</p>
+        <h2>Crafting data-driven solutions with purpose</h2>
+      </div>
+      <div class="about-grid">
+        <p>
+          I’m Mahesh, a Computer Science student specializing in Data Science with a passion for AI applications,
+          machine learning and Analytics. I enjoy transforming raw data into meaningful insights
+          and building impactful digital experiences.
+        </p>
+        <p>
+          Currently, I’m exploring internships and opportunities to grow as a Machine Leaning Engineer annd Data Analyst while contributing to real-world projects
+          that solve meaningful problems.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section container reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Skills</p>
+        <h2>Core strengths and technical stack</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Programming</h3>
+          <div class="skill-item">
+            <span>Python</span>
+            <div class="bar"><span style="width: 90%"></span></div>
+          </div>
+          <div class="skill-item">
+            <span>SQL</span>
+            <div class="bar"><span style="width: 85%"></span></div>
+          </div>
+          <div class="skill-item">
+            <span>HTML/CSS</span>
+            <div class="bar"><span style="width: 92%"></span></div>
+          </div>
+          <div class="skill-item">
+            <span>JavaScript</span>
+            <div class="bar"><span style="width: 80%"></span></div>
+          </div>
+          <div class="skill-item">
+            <span>R</span>
+            <div class="bar"><span style="width: 70%"></span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tools & Libraries</h3>
+          <ul class="chip-list">
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Matplotlib</li>
+            <li>Scikit-Learn</li>
+            <li>PySpark</li>
+            <li>Snowflake</li>
+            <li>Excel</li>
+            <li>Node.js</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section container reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Experience</p>
+        <h2>Learning by building and contributing</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="card timeline-card">
+            <h3>Machine Learning Intern</h3>
+            <p class="company">CodeAlpha</p>
+            <ul>
+              <li>Built machine learning pipelines for real data.</li>
+              <li>Performed data cleaning and exploratory analysis.</li>
+              <li>Evaluated models and documented results.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="card timeline-card">
+            <h3>Virtual Experience</h3>
+            <p class="company">Deloitte • Tata GenAI</p>
+            <ul>
+              <li>Explored AI-driven use cases and modern data workflows.</li>
+              <li>Developed a strong foundation for enterprise problem-solving.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Education</p>
+        <h2>Academic foundation</h2>
+      </div>
+      <div class="education-grid">
+        <div class="card">
+          <h3>B.Tech - Data Science</h3>
+          <p>Guru Nanak Institutions</p>
+          <p>CGPA: 8.5</p>
+        </div>
+        <div class="card">
+          <h3>Intermediate</h3>
+          <p>94.7%</p>
+        </div>
+        <div class="card">
+          <h3>SSC</h3>
+          <p>10 CGPA</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Projects</p>
+        <h2>Selected work I’m proud of</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="card project-card">
+          <img src="/images/project1.svg" alt="Voice Translator project preview" />
+          <h3>Voice Translator</h3>
+          <p>Real-time speech recognition, translation, and text-to-speech in one flow.</p>
+          <div class="project-links">
+            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="#" target="_blank" rel="noreferrer">Live Demo</a>
+          </div>
+        </article>
+        <article class="card project-card">
+          <img src="/images/project2.svg" alt="Farm to Market project preview" />
+          <h3>Farm to Market</h3>
+          <p>A marketplace connecting farmers, buyers, and government stakeholders.</p>
+          <div class="project-links">
+            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+        <article class="card project-card">
+          <img src="/images/project3.svg" alt="Movie Recommendation project preview" />
+          <h3>Movie Recommendation</h3>
+          <p>Recommendation engine built with Snowflake, SQL, and PySpark.</p>
+          <div class="project-links">
+            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+        <article class="card project-card">
+          <img src="/images/project4.svg" alt="Sales Analytics project preview" />
+          <h3>Sales Analytics</h3>
+          <p>Interactive analytics workflow using PySpark, Pandas, and Matplotlib.</p>
+          <div class="project-links">
+            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="certificates" class="section container reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Certificates</p>
+        <h2>Recognitions and learning milestones</h2>
+      </div>
+      <div class="certificates-grid">
+        <div class="card">
+          <h3>Machine Learning Internship</h3>
+          <p>CodeAlpha</p>
+        </div>
+        <div class="card">
+          <h3>Deloitte Virtual Experience</h3>
+          <p>Data & AI exposure</p>
+        </div>
+        <div class="card">
+          <h3>Tata GenAI</h3>
+          <p>Applied generative AI concepts</p>
+        </div>
+        <div class="card">
+          <h3>Python Programming</h3>
+          <p>Hands-on skill development</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact section with a modern email form that submits without reloading the page -->
+    <section id="contact" class="section container reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Contact</p>
+        <h2>Let’s build something meaningful together</h2>
+      </div>
+      <form class="contact-form contact-card" id="contact-form">
+        <div class="form-grid">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+        </div>
+        <input type="text" name="subject" placeholder="Subject" required />
+        <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Made with ❤️ by Mahesh</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/doddimidi-mahesh-531596302/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="mailto:maheshpatel.doddimidi@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
