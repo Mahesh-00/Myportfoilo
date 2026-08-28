@@ -3,274 +3,728 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mahesh | Portfolio</title>
-  <meta name="description" content="Mahesh portfolio showcasing AI, machine learning, data science, and web projects." />
+  <title>Doddimidi Mahesh | AI & Data Science Engineer</title>
+  <meta name="description" content="Portfolio of Doddimidi Mahesh - AI Engineer, Machine Learning Specialist, and Data Pipeline Architect showcasing GraphOne Pipeline, ML systems, and analytics." />
+  
+  <!-- Open Graph / Meta -->
+  <meta property="og:title" content="Doddimidi Mahesh | AI & Data Science Engineer" />
+  <meta property="og:description" content="AI & Machine Learning Engineer specializing in LLM pipelines, distributed data workflows, and predictive analytics." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/graphone-pipeline.svg" />
+
+  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/responsive.css" />
 </head>
 <body>
-  <!-- Particle background canvas for the animated hero section -->
+  <!-- Interactive Constellation Canvas -->
   <canvas id="particles"></canvas>
+
+  <!-- Sticky Glass Navbar -->
   <header class="header">
     <nav class="navbar container">
-      <a href="#home" class="logo">Mahesh<span>.</span></a>
-      <button class="menu-toggle" aria-label="Open navigation">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+      <a href="#home" class="logo" aria-label="Mahesh Home">
+        <span class="logo-code">&lt;</span>Mahesh<span class="logo-dot">.</span><span class="logo-code">/&gt;</span>
+      </a>
+      
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#certificates" class="nav-link">Certificates</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+            <span class="theme-icon">☀️</span>
+          </button>
+          <a class="btn btn-nav btn-primary" href="/resume/resume.pdf" download="Doddimidi_Mahesh_Resume.pdf">
+            <span>Resume</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+          <button class="menu-toggle" aria-label="Open navigation menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
     </nav>
   </header>
 
   <main id="home">
+    <!-- Hero Section -->
     <section class="hero container">
       <div class="hero-content reveal">
-        <p class="eyebrow">Hello 👋</p>
-        <h1>I’m <span class="gradient-text"></br>Doddimidi Mahesh</span></h1>
+        <div class="status-pill">
+          <span class="status-indicator"></span>
+          <span>Open to Opportunities &amp; AI/ML Roles</span>
+        </div>
+        
+        <p class="hero-greeting">Hello, world! 👋</p>
+        <h1 class="hero-title">
+          I'm <span class="gradient-text">Doddimidi Mahesh</span>
+        </h1>
+        
         <div class="typing-line">
-          <span id="typed-text"></span>
+          <span class="typing-prefix">I engineer </span>
+          <span id="typed-text" class="typed-highlight"></span>
           <span class="cursor">|</span>
         </div>
+        
         <p class="hero-description">
-          I build AI-powered applications, machine learning solutions, data analytics dashboards, and modern web experiences.
+          Computer Science &amp; Data Science engineer building fault-tolerant AI ingestion pipelines, LLM orchestration workflows, large-scale data systems, and intelligent web applications.
         </p>
+
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/resume/resume.pdf" download>Download Resume</a>
-          <a class="btn btn-secondary" href="#projects">View Projects</a>
+          <a class="btn btn-primary btn-lg" href="#projects">
+            <span>Explore Projects</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="/resume/resume.pdf" download="Doddimidi_Mahesh_Resume.pdf">
+            <span>Download Resume</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
         </div>
+
         <div class="hero-socials">
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="mailto:mahesh@example.com">Email</a>
+          <a href="https://github.com/Mahesh-00" target="_blank" rel="noreferrer" class="social-chip" title="GitHub Profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/doddimidi-mahesh-531596302/" target="_blank" rel="noreferrer" class="social-chip" title="LinkedIn Profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:maheshpatel.doddimidi@gmail.com" class="social-chip" title="Send Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Email</span>
+          </a>
         </div>
       </div>
-      <div class="hero-image reveal">
-        <img src="/images/profile.png" alt="Mahesh portrait illustration" />
+
+      <div class="hero-image-wrapper reveal">
+        <div class="hero-glow-backdrop"></div>
+        <div class="hero-image-frame">
+          <img src="/images/profile.png" alt="Doddimidi Mahesh - AI &amp; Data Science Engineer" />
+          <div class="hero-floating-badge badge-top">
+            <span class="badge-icon">⚡</span>
+            <div>
+              <strong>GraphOne AI</strong>
+              <small>Pipeline Engine</small>
+            </div>
+          </div>
+          <div class="hero-floating-badge badge-bottom">
+            <span class="badge-icon">🎯</span>
+            <div>
+              <strong>8.5 CGPA</strong>
+              <small>Data Science B.Tech</small>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- About Section -->
     <section id="about" class="section container reveal">
       <div class="section-heading">
         <p class="eyebrow">About Me</p>
-        <h2>Crafting data-driven solutions with purpose</h2>
+        <h2>Engineering reliable AI &amp; data-driven systems</h2>
       </div>
-      <div class="about-grid">
-        <p>
-          I’m Mahesh, a Computer Science student specializing in Data Science with a passion for AI applications,
-          machine learning and Analytics. I enjoy transforming raw data into meaningful insights
-          and building impactful digital experiences.
-        </p>
-        <p>
-          Currently, I’m exploring internships and opportunities to grow as a Machine Leaning Engineer annd Data Analyst while contributing to real-world projects
-          that solve meaningful problems.
-        </p>
+
+      <div class="about-content-grid">
+        <div class="about-text-card card">
+          <p class="about-lead">
+            I’m <strong>Mahesh Doddimidi</strong>, a Computer Science student specializing in <strong>Data Science &amp; AI Engineering</strong>. I turn complex unstructured data into structured intelligence through resilient pipelines, modern machine learning models, and intuitive digital interfaces.
+          </p>
+          <p>
+            My recent flagship work includes <strong>GraphOne Pipeline</strong> — a fault-tolerant, asynchronous ingestion framework designed to ingest research papers from arXiv, scrapers with anti-bot resilience via Playwright, and multi-tier LLM extraction fallback chains with audit-trailed SQLite storage and cloud export to Google Sheets.
+          </p>
+          <p>
+            I am actively seeking <strong>Machine Learning Engineer, Data Engineer, or AI Developer</strong> internships and full-time roles where I can build impactful, scalable solutions.
+          </p>
+
+          <div class="about-highlights-strip">
+            <div class="stat-box">
+              <span class="stat-number">5+</span>
+              <span class="stat-label">Core Projects</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number">1,000+</span>
+              <span class="stat-label">Records Ingestion Target</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number">8.5</span>
+              <span class="stat-label">B.Tech CGPA</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Test-Driven Pipeline</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="focus-cards-grid">
+          <div class="card focus-card">
+            <div class="focus-icon-box blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            </div>
+            <h3>Generative AI &amp; LLMs</h3>
+            <p>Multi-tier fallback extraction chains, prompt engineering, zero-hallucination DLQs, and automated document synthesis.</p>
+          </div>
+
+          <div class="card focus-card">
+            <div class="focus-icon-box teal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <h3>Data Pipelines &amp; Async</h3>
+            <p>Asynchronous scraping with aiohttp &amp; Playwright, rate-limiting with exponential backoff &amp; jitter, 429-awareness, and SQLite audit trails.</p>
+          </div>
+
+          <div class="card focus-card">
+            <div class="focus-icon-box purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>Machine Learning &amp; Analytics</h3>
+            <p>Predictive modeling, collaborative filtering recommendation algorithms, exploratory data analysis, and PySpark distributed data processing.</p>
+          </div>
+
+          <div class="card focus-card">
+            <div class="focus-icon-box emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3>Cloud &amp; Automation</h3>
+            <p>Snowflake cloud data warehousing, Google Cloud service account authentication, Google Sheets API integration, and automated CI tests.</p>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- Skills Section -->
     <section id="skills" class="section container reveal">
       <div class="section-heading">
-        <p class="eyebrow">Skills</p>
-        <h2>Core strengths and technical stack</h2>
+        <p class="eyebrow">Skills &amp; Toolkit</p>
+        <h2>Technical expertise and stack</h2>
       </div>
-      <div class="skills-grid">
-        <div class="card">
-          <h3>Programming</h3>
-          <div class="skill-item">
-            <span>Python</span>
-            <div class="bar"><span style="width: 90%"></span></div>
+
+      <div class="skills-showcase-grid">
+        <!-- Programming Languages -->
+        <div class="card skill-category-card">
+          <div class="category-header">
+            <div class="category-icon blue">💻</div>
+            <h3>Programming Languages</h3>
           </div>
-          <div class="skill-item">
-            <span>SQL</span>
-            <div class="bar"><span style="width: 85%"></span></div>
-          </div>
-          <div class="skill-item">
-            <span>HTML/CSS</span>
-            <div class="bar"><span style="width: 92%"></span></div>
-          </div>
-          <div class="skill-item">
-            <span>JavaScript</span>
-            <div class="bar"><span style="width: 80%"></span></div>
-          </div>
-          <div class="skill-item">
-            <span>R</span>
-            <div class="bar"><span style="width: 70%"></span></div>
+          <div class="skill-bar-list">
+            <div class="skill-item">
+              <div class="skill-info"><span>Python (AsyncIO, PyTest, OOP)</span><span>92%</span></div>
+              <div class="bar"><span style="width: 92%"></span></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>SQL (PostgreSQL, SQLite, Snowflake)</span><span>88%</span></div>
+              <div class="bar"><span style="width: 88%"></span></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>JavaScript / Web</span><span>82%</span></div>
+              <div class="bar"><span style="width: 82%"></span></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>HTML5 / Modern CSS</span><span>90%</span></div>
+              <div class="bar"><span style="width: 90%"></span></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>R (Statistical Modeling)</span><span>72%</span></div>
+              <div class="bar"><span style="width: 72%"></span></div>
+            </div>
           </div>
         </div>
-        <div class="card">
-          <h3>Tools & Libraries</h3>
-          <ul class="chip-list">
-            <li>Pandas</li>
-            <li>NumPy</li>
-            <li>Matplotlib</li>
-            <li>Scikit-Learn</li>
-            <li>PySpark</li>
-            <li>Snowflake</li>
-            <li>Excel</li>
-            <li>Node.js</li>
-          </ul>
+
+        <!-- AI, ML & Data Engineering -->
+        <div class="card skill-category-card">
+          <div class="category-header">
+            <div class="category-icon teal">🤖</div>
+            <h3>AI, ML &amp; Data Engineering</h3>
+          </div>
+          <div class="tags-group">
+            <span class="skill-badge primary">LLM Extraction Chains</span>
+            <span class="skill-badge primary">AsyncIO Scraping</span>
+            <span class="skill-badge primary">Playwright &amp; aiohttp</span>
+            <span class="skill-badge">PySpark</span>
+            <span class="skill-badge">Snowflake DW</span>
+            <span class="skill-badge">Scikit-Learn</span>
+            <span class="skill-badge">Pandas &amp; NumPy</span>
+            <span class="skill-badge">Entity Resolution</span>
+            <span class="skill-badge">arXiv &amp; REST APIs</span>
+            <span class="skill-badge">Google Sheets API</span>
+            <span class="skill-badge">Matplotlib &amp; Seaborn</span>
+            <span class="skill-badge">Data Cleaning &amp; EDA</span>
+          </div>
+        </div>
+
+        <!-- Tools & DevOps -->
+        <div class="card skill-category-card">
+          <div class="category-header">
+            <div class="category-icon purple">🛠️</div>
+            <h3>Tools &amp; Workflow</h3>
+          </div>
+          <div class="tags-group">
+            <span class="skill-badge">Git &amp; GitHub</span>
+            <span class="skill-badge">PyTest (TDD)</span>
+            <span class="skill-badge">Node.js &amp; Express</span>
+            <span class="skill-badge">VS Code</span>
+            <span class="skill-badge">Google Cloud IAM</span>
+            <span class="skill-badge">PowerShell / Linux CLI</span>
+            <span class="skill-badge">Excel (Advanced)</span>
+            <span class="skill-badge">JSON / dotenv Config</span>
+            <span class="skill-badge">Postman / API Testing</span>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Experience Section -->
     <section id="experience" class="section container reveal">
       <div class="section-heading">
-        <p class="eyebrow">Experience</p>
-        <h2>Learning by building and contributing</h2>
+        <p class="eyebrow">Experience &amp; Internships</p>
+        <h2>Hands-on industry &amp; virtual exposure</h2>
       </div>
+
       <div class="timeline">
+        <!-- Timeline Item 1 -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="card timeline-card">
-            <h3>Machine Learning Intern</h3>
-            <p class="company">CodeAlpha</p>
+            <div class="timeline-header">
+              <div>
+                <h3>Machine Learning Intern</h3>
+                <p class="company">CodeAlpha</p>
+              </div>
+              <span class="timeline-tag">Internship</span>
+            </div>
             <ul>
-              <li>Built machine learning pipelines for real data.</li>
-              <li>Performed data cleaning and exploratory analysis.</li>
-              <li>Evaluated models and documented results.</li>
+              <li>Developed machine learning pipelines for structured data, implementing feature engineering and model evaluation protocols.</li>
+              <li>Performed end-to-end data cleaning, handling missing values, and exploratory data analysis (EDA) with Pandas and Matplotlib.</li>
+              <li>Trained classification and regression models, documented performance metrics, and optimized validation accuracy.</li>
             </ul>
+            <div class="card-pills">
+              <span class="pill">Python</span>
+              <span class="pill">Scikit-Learn</span>
+              <span class="pill">Pandas</span>
+              <span class="pill">EDA</span>
+            </div>
           </div>
         </div>
+
+        <!-- Timeline Item 2 -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="card timeline-card">
-            <h3>Virtual Experience</h3>
-            <p class="company">Deloitte • Tata GenAI</p>
+            <div class="timeline-header">
+              <div>
+                <h3>Virtual Experience Programs</h3>
+                <p class="company">Deloitte • Tata GenAI</p>
+              </div>
+              <span class="timeline-tag">Virtual Experience</span>
+            </div>
             <ul>
-              <li>Explored AI-driven use cases and modern data workflows.</li>
-              <li>Developed a strong foundation for enterprise problem-solving.</li>
+              <li>Explored enterprise AI architectures, generative AI implementations, and production data workflows.</li>
+              <li>Completed practical simulations on data analytics, business governance, and strategic technology problem-solving.</li>
             </ul>
+            <div class="card-pills">
+              <span class="pill">Generative AI</span>
+              <span class="pill">Enterprise Analytics</span>
+              <span class="pill">Data Governance</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Education Section -->
     <section class="section container reveal">
       <div class="section-heading">
         <p class="eyebrow">Education</p>
-        <h2>Academic foundation</h2>
+        <h2>Academic background</h2>
       </div>
       <div class="education-grid">
-        <div class="card">
-          <h3>B.Tech - Data Science</h3>
-          <p>Guru Nanak Institutions</p>
-          <p>CGPA: 8.5</p>
+        <div class="card education-card">
+          <div class="edu-icon">🎓</div>
+          <h3>B.Tech in Data Science</h3>
+          <p class="edu-institution">Guru Nanak Institutions</p>
+          <div class="edu-grade-badge">CGPA: 8.5 / 10.0</div>
+          <p class="edu-detail">Specialized in Machine Learning, Big Data Analytics, Statistical Analysis, and Database Management.</p>
         </div>
-        <div class="card">
-          <h3>Intermediate</h3>
-          <p>94.7%</p>
+        <div class="card education-card">
+          <div class="edu-icon">🏫</div>
+          <h3>Intermediate (MPC)</h3>
+          <p class="edu-institution">Telangana State Board</p>
+          <div class="edu-grade-badge">Score: 94.7%</div>
+          <p class="edu-detail">Focused on Mathematics, Physics, and Chemistry foundation.</p>
         </div>
-        <div class="card">
-          <h3>SSC</h3>
-          <p>10 CGPA</p>
+        <div class="card education-card">
+          <div class="edu-icon">📜</div>
+          <h3>Secondary School (SSC)</h3>
+          <p class="edu-institution">State Board</p>
+          <div class="edu-grade-badge">GPA: 10.0 / 10.0</div>
+          <p class="edu-detail">Graduated with top academic standing and merit.</p>
         </div>
       </div>
     </section>
 
+    <!-- Projects Section -->
     <section id="projects" class="section container reveal">
       <div class="section-heading">
-        <p class="eyebrow">Projects</p>
-        <h2>Selected work I’m proud of</h2>
+        <p class="eyebrow">Featured Work</p>
+        <h2>Engineering projects &amp; systems</h2>
       </div>
-      <div class="projects-grid">
-        <article class="card project-card">
-          <img src="/images/project1.svg" alt="Voice Translator project preview" />
-          <h3>Voice Translator</h3>
-          <p>Real-time speech recognition, translation, and text-to-speech in one flow.</p>
-          <div class="project-links">
-            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="#" target="_blank" rel="noreferrer">Live Demo</a>
+
+      <!-- Project Category Filters -->
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">All Projects (5)</button>
+        <button class="filter-btn" data-filter="ai-ml">AI &amp; Machine Learning</button>
+        <button class="filter-btn" data-filter="data-eng">Data Engineering</button>
+        <button class="filter-btn" data-filter="analytics-web">Analytics &amp; Web</button>
+      </div>
+
+      <div class="projects-grid" id="projects-container">
+        
+        <!-- FLAGSHIP FEATURED PROJECT: GraphOne Pipeline -->
+        <article class="card project-card featured-project" data-category="ai-ml data-eng">
+          <div class="featured-ribbon">⭐ Flagship Project</div>
+          <div class="project-image-wrapper">
+            <img src="/images/graphone-pipeline.svg" alt="GraphOne AI Intelligence Graph Ingestion Pipeline Preview" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-header">
+              <span class="project-type-tag">AI / Data Pipeline</span>
+              <h3 class="project-title">GraphOne AI Ingestion Pipeline</h3>
+            </div>
+            
+            <p class="project-desc">
+              A fault-tolerant, async ingestion pipeline for research papers, startups, products, and news across the AI ecosystem. Features arXiv &amp; GitHub API scrapers, aiohttp/Playwright scrapers with exponential backoff &amp; jitter, an SQLite raw audit trail, multi-tier LLM extraction fallback chains with Dead-Letter Queues (DLQ), and automated Google Sheets export.
+            </p>
+
+            <div class="project-tags">
+              <span class="tech-tag highlight">Python</span>
+              <span class="tech-tag highlight">AsyncIO</span>
+              <span class="tech-tag highlight">Playwright</span>
+              <span class="tech-tag">LLM Fallback Chain</span>
+              <span class="tech-tag">SQLite Audit</span>
+              <span class="tech-tag">Google Sheets API</span>
+              <span class="tech-tag">PyTest</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Mahesh-00/GraphonePipeline" target="_blank" rel="noreferrer" class="btn btn-primary btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>View on GitHub</span>
+              </a>
+              <button class="btn btn-secondary btn-sm open-modal-btn" data-project="graphone">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>Architecture</span>
+              </button>
+            </div>
           </div>
         </article>
-        <article class="card project-card">
-          <img src="/images/project2.svg" alt="Farm to Market project preview" />
-          <h3>Farm to Market</h3>
-          <p>A marketplace connecting farmers, buyers, and government stakeholders.</p>
-          <div class="project-links">
-            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+
+        <!-- Project 2: Voice Translator -->
+        <article class="card project-card" data-category="ai-ml">
+          <div class="project-image-wrapper">
+            <img src="/images/project1.svg" alt="Voice Translator Preview" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-header">
+              <span class="project-type-tag">Speech AI / NLP</span>
+              <h3 class="project-title">Voice Translator</h3>
+            </div>
+            
+            <p class="project-desc">
+              Real-time multi-lingual speech recognition, neural machine translation, and text-to-speech synthesis pipeline allowing dynamic speech conversion across international languages.
+            </p>
+
+            <div class="project-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">SpeechRecognition</span>
+              <span class="tech-tag">gTTS</span>
+              <span class="tech-tag">PyTorch</span>
+              <span class="tech-tag">FastAPI</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Mahesh-00" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <button class="btn btn-secondary btn-sm open-modal-btn" data-project="voice">
+                <span>Details</span>
+              </button>
+            </div>
           </div>
         </article>
-        <article class="card project-card">
-          <img src="/images/project3.svg" alt="Movie Recommendation project preview" />
-          <h3>Movie Recommendation</h3>
-          <p>Recommendation engine built with Snowflake, SQL, and PySpark.</p>
-          <div class="project-links">
-            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+
+        <!-- Project 3: Farm to Market -->
+        <article class="card project-card" data-category="analytics-web data-eng">
+          <div class="project-image-wrapper">
+            <img src="/images/project2.svg" alt="Farm to Market Platform Preview" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-header">
+              <span class="project-type-tag">AgriTech / Platform</span>
+              <h3 class="project-title">Farm to Market</h3>
+            </div>
+            
+            <p class="project-desc">
+              Direct-to-market marketplace connecting agricultural producers with buyers, mandi vendors, and logistics coordinators, preventing price exploitation and middleman overhead.
+            </p>
+
+            <div class="project-tags">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Express</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">SQL</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Mahesh-00" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <button class="btn btn-secondary btn-sm open-modal-btn" data-project="farm">
+                <span>Details</span>
+              </button>
+            </div>
           </div>
         </article>
-        <article class="card project-card">
-          <img src="/images/project4.svg" alt="Sales Analytics project preview" />
-          <h3>Sales Analytics</h3>
-          <p>Interactive analytics workflow using PySpark, Pandas, and Matplotlib.</p>
-          <div class="project-links">
-            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+
+        <!-- Project 4: Movie Recommendation Engine -->
+        <article class="card project-card" data-category="ai-ml data-eng">
+          <div class="project-image-wrapper">
+            <img src="/images/project3.svg" alt="Movie Recommendation Engine Preview" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-header">
+              <span class="project-type-tag">Recommender / Cloud DW</span>
+              <h3 class="project-title">Movie Recommendation Engine</h3>
+            </div>
+            
+            <p class="project-desc">
+              High-throughput movie recommendation system utilizing collaborative filtering algorithms and user-item matrix factorization, orchestrated with Snowflake Data Warehouse and PySpark.
+            </p>
+
+            <div class="project-tags">
+              <span class="tech-tag">PySpark</span>
+              <span class="tech-tag">Snowflake DW</span>
+              <span class="tech-tag">SQL</span>
+              <span class="tech-tag">Scikit-Learn</span>
+              <span class="tech-tag">Python</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Mahesh-00" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <button class="btn btn-secondary btn-sm open-modal-btn" data-project="movie">
+                <span>Details</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: Sales Analytics -->
+        <article class="card project-card" data-category="analytics-web data-eng">
+          <div class="project-image-wrapper">
+            <img src="/images/project4.svg" alt="Sales Analytics Dashboard Preview" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-header">
+              <span class="project-type-tag">Analytics / BI</span>
+              <h3 class="project-title">Sales Analytics &amp; Forecasting</h3>
+            </div>
+            
+            <p class="project-desc">
+              Data analytics pipeline processing multi-dimensional commercial sales data. Performs revenue forecasting, customer cohort analysis, and executive dashboard visualization with PySpark &amp; Pandas.
+            </p>
+
+            <div class="project-tags">
+              <span class="tech-tag">PySpark</span>
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">Matplotlib</span>
+              <span class="tech-tag">Seaborn</span>
+              <span class="tech-tag">SQL</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Mahesh-00" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <button class="btn btn-secondary btn-sm open-modal-btn" data-project="sales">
+                <span>Details</span>
+              </button>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- Certificates Section -->
     <section id="certificates" class="section container reveal">
       <div class="section-heading">
-        <p class="eyebrow">Certificates</p>
-        <h2>Recognitions and learning milestones</h2>
+        <p class="eyebrow">Milestones</p>
+        <h2>Certificates &amp; Recognitions</h2>
       </div>
       <div class="certificates-grid">
-        <div class="card">
+        <div class="card cert-card">
+          <div class="cert-badge">🏅 Verified</div>
           <h3>Machine Learning Internship</h3>
-          <p>CodeAlpha</p>
+          <p class="cert-org">CodeAlpha</p>
+          <p class="cert-desc">Hands-on experience developing ML models, data preparation pipelines, and feature engineering.</p>
         </div>
-        <div class="card">
+        <div class="card cert-card">
+          <div class="cert-badge">🏅 Verified</div>
           <h3>Deloitte Virtual Experience</h3>
-          <p>Data & AI exposure</p>
+          <p class="cert-org">Deloitte Data &amp; AI</p>
+          <p class="cert-desc">Simulation of enterprise cloud analytics, client data storytelling, and strategic AI solutions.</p>
         </div>
-        <div class="card">
-          <h3>Tata GenAI</h3>
-          <p>Applied generative AI concepts</p>
+        <div class="card cert-card">
+          <div class="cert-badge">🏅 Verified</div>
+          <h3>Tata GenAI Program</h3>
+          <p class="cert-org">Tata Consultancy Services</p>
+          <p class="cert-desc">Applied generative AI models, LLM use case mapping, and enterprise technology integration.</p>
         </div>
-        <div class="card">
+        <div class="card cert-card">
+          <div class="cert-badge">🏅 Verified</div>
           <h3>Python Programming</h3>
-          <p>Hands-on skill development</p>
+          <p class="cert-org">Skill Development</p>
+          <p class="cert-desc">Advanced data structures, algorithms, object-oriented design, and async patterns in Python.</p>
         </div>
       </div>
     </section>
 
-    <!-- Contact section with a modern email form that submits without reloading the page -->
+    <!-- Contact Section -->
     <section id="contact" class="section container reveal">
       <div class="section-heading">
-        <p class="eyebrow">Contact</p>
-        <h2>Let’s build something meaningful together</h2>
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Let's build something exceptional together</h2>
       </div>
-      <form class="contact-form contact-card" id="contact-form">
-        <div class="form-grid">
-          <input type="text" name="name" placeholder="Your Name" required />
-          <input type="email" name="email" placeholder="Your Email" required />
+
+      <div class="contact-wrapper">
+        <!-- Contact Info Cards -->
+        <div class="contact-info-col">
+          <div class="card contact-direct-card">
+            <h3>Contact Information</h3>
+            <p>I'm always interested in discussing new AI projects, internships, machine learning roles, or research collaborations.</p>
+            
+            <div class="contact-items-list">
+              <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div>
+                  <strong>Location</strong>
+                  <span>Hyderabad, India (Open to Remote / Relocation)</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <div>
+                  <strong>Email</strong>
+                  <div class="email-copy-box">
+                    <a href="mailto:maheshpatel.doddimidi@gmail.com" id="email-text">maheshpatel.doddimidi@gmail.com</a>
+                    <button type="button" class="copy-btn" id="copy-email-btn" title="Copy Email to Clipboard">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">💼</div>
+                <div>
+                  <strong>LinkedIn</strong>
+                  <a href="https://www.linkedin.com/in/doddimidi-mahesh-531596302/" target="_blank" rel="noreferrer">in/doddimidi-mahesh</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">🐙</div>
+                <div>
+                  <strong>GitHub</strong>
+                  <a href="https://github.com/Mahesh-00" target="_blank" rel="noreferrer">github.com/Mahesh-00</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <input type="text" name="subject" placeholder="Subject" required />
-        <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
-        <button type="submit" class="btn btn-primary">Send Message</button>
-        <p id="form-message" class="form-message" aria-live="polite"></p>
-      </form>
+
+        <!-- Contact Form -->
+        <div class="contact-form-col">
+          <form class="contact-form contact-card" id="contact-form">
+            <h3>Send a Direct Message</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name-input">Your Name</label>
+                <input type="text" id="name-input" name="name" placeholder="e.g. Alex Smith" required />
+              </div>
+              <div class="form-group">
+                <label for="email-input">Your Email</label>
+                <input type="email" id="email-input" name="email" placeholder="e.g. alex@company.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject-input">Subject</label>
+              <input type="text" id="subject-input" name="subject" placeholder="Project collaboration / Job Opportunity" required />
+            </div>
+            <div class="form-group">
+              <label for="message-input">Message</label>
+              <textarea id="message-input" name="message" placeholder="Hi Mahesh, I'd like to connect regarding..." rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+            <p id="form-message" class="form-message" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
+  <!-- Project Architecture Modal -->
+  <div class="modal-overlay" id="project-modal" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div id="modal-body-content">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p>Made with ❤️ by Mahesh</p>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/doddimidi-mahesh-531596302/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="mailto:maheshpatel.doddimidi@gmail.com">Email</a>
+      <div class="footer-left">
+        <a href="#home" class="logo">Mahesh<span class="logo-dot">.</span></a>
+        <p>Building intelligent, data-driven solutions for tomorrow.</p>
       </div>
+      <div class="footer-links">
+        <a href="https://github.com/Mahesh-00" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/doddimidi-mahesh-531596302/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:maheshpatel.doddimidi@gmail.com">Email</a>
+        <a href="#home" class="back-to-top" title="Back to top">↑ Top</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Doddimidi Mahesh. Crafted with clean code &amp; passion.</p>
     </div>
   </footer>
 

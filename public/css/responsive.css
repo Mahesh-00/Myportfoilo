@@ -1,35 +1,143 @@
-.menu-toggle { display: none; }
+/* ==========================================================================
+   Responsive Stylesheet - Doddimidi Mahesh Portfolio
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 40px;
+  }
+
+  .hero-image-wrapper {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .about-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .certificates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; }
-  .about-grid, .skills-grid, .education-grid, .certificates-grid, .projects-grid { grid-template-columns: 1fr; }
+  .project-card.featured-project {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-highlights-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media (max-width: 760px) {
-  .menu-toggle { display: inline-flex; flex-direction: column; gap: 4px; }
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
   .nav-links {
-    position: absolute;
-    top: 70px;
-    right: 16px;
+    position: fixed;
+    top: 72px;
     left: 16px;
+    right: 16px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
     flex-direction: column;
     align-items: flex-start;
-    padding: 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    transform: translateY(-10px);
+    padding: 24px;
+    gap: 18px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-20px);
     opacity: 0;
     pointer-events: none;
-    transition: all 0.2s ease;
+    transition: var(--transition);
   }
-  .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
-  .theme-toggle { margin-left: auto; margin-right: 8px; }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    font-size: 1.05rem;
+    width: 100%;
+    padding: 8px 0;
+  }
+
+  .skills-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-floating-badge {
+    padding: 8px 12px;
+  }
+
+  .badge-top {
+    top: -10px;
+    left: -5px;
+  }
+
+  .badge-bottom {
+    bottom: -10px;
+    right: -5px;
+  }
 }
 
-@media (max-width: 560px) {
-  .hero { min-height: auto; padding-top: 50px; }
-  .hero h1 { font-size: 2.3rem; }
-  .section { padding: 60px 0; }
-  .footer-inner { flex-direction: column; align-items: flex-start; }
+@media (max-width: 520px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .certificates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-card {
+    padding: 24px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

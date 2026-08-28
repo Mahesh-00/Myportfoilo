@@ -1,8 +1,70 @@
-<svg width="800" height="500" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
-  <rect width="800" height="500" rx="24" fill="#111c33"/>
-  <rect x="120" y="120" width="560" height="260" rx="18" fill="#1e293b"/>
-  <rect x="160" y="170" width="220" height="120" rx="12" fill="#3b82f6"/>
-  <rect x="420" y="170" width="220" height="120" rx="12" fill="#14b8a6"/>
-  <circle cx="270" cy="230" r="40" fill="#f8fafc" fill-opacity="0.95"/>
-  <path d="M250 230l28 28 52-58" stroke="#111c33" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="p1-bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1c2541"/>
+    </linearGradient>
+    <linearGradient id="p1-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="p1-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="20" fill="url(#p1-bg)"/>
+  <!-- Decorative Grid -->
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+  </g>
+  <!-- Glow orbs -->
+  <circle cx="260" cy="250" r="120" fill="#3b82f6" fill-opacity="0.15"/>
+  <circle cx="540" cy="250" r="120" fill="#14b8a6" fill-opacity="0.15"/>
+  
+  <!-- Left Card: Input Speech -->
+  <g transform="translate(140, 150)">
+    <rect width="220" height="200" rx="20" fill="#1e293b" fill-opacity="0.9" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.5"/>
+    <circle cx="110" cy="65" r="30" fill="#3b82f6" fill-opacity="0.2"/>
+    <!-- Mic icon -->
+    <rect x="103" y="47" width="14" height="24" rx="7" fill="#60a5fa"/>
+    <path d="M96 61 C96 70 102 75 110 75 C118 75 124 70 124 61 M110 75 L110 83 M100 83 L120 83" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="110" y="125" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="16" font-weight="700" text-anchor="middle">Speech Input</text>
+    <!-- Waveform -->
+    <g transform="translate(45, 145)" stroke="#60a5fa" stroke-width="3" stroke-linecap="round">
+      <line x1="10" y1="15" x2="10" y2="25"/>
+      <line x1="25" y1="8" x2="25" y2="32"/>
+      <line x1="40" y1="2" x2="40" y2="38"/>
+      <line x1="55" y1="10" x2="55" y2="30"/>
+      <line x1="70" y1="5" x2="70" y2="35"/>
+      <line x1="85" y1="12" x2="85" y2="28"/>
+      <line x1="100" y1="16" x2="100" y2="24"/>
+      <line x1="115" y1="18" x2="115" y2="22"/>
+    </g>
+  </g>
+
+  <!-- Center Transformation Arrow & AI Badge -->
+  <g transform="translate(375, 220)">
+    <circle cx="25" cy="30" r="28" fill="#1e293b" stroke="#14b8a6" stroke-width="2"/>
+    <path d="M16 30 L32 30 M26 23 L33 30 L26 37" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right Card: Translated Speech / Text -->
+  <g transform="translate(440, 150)">
+    <rect width="220" height="200" rx="20" fill="#1e293b" fill-opacity="0.9" stroke="#14b8a6" stroke-width="1.5" stroke-opacity="0.5"/>
+    <circle cx="110" cy="65" r="30" fill="#14b8a6" fill-opacity="0.2"/>
+    <!-- Speaker / Sound icon -->
+    <path d="M98 56 L108 56 L118 48 L118 82 L108 74 L98 74 Z" fill="#2dd4bf"/>
+    <path d="M125 58 C128 62 128 68 125 72 M129 53 C135 60 135 70 129 77" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="110" y="125" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="16" font-weight="700" text-anchor="middle">Neural TTS</text>
+    <text x="110" y="160" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="12" font-weight="500" text-anchor="middle">Multi-Language Stream</text>
+  </g>
+
+  <!-- Title Badge -->
+  <g transform="translate(260, 50)">
+    <rect width="280" height="38" rx="19" fill="#1e293b" stroke="rgba(255,255,255,0.1)"/>
+    <text x="140" y="24" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="700" text-anchor="middle">Voice Translator • Speech AI</text>
+  </g>
 </svg>

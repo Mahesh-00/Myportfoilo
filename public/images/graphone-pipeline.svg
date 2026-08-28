@@ -1,0 +1,122 @@
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a101f"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#091428"/>
+    </linearGradient>
+    <linearGradient id="primary-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="card-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="glow-p" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="glow-node" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="500" rx="20" fill="url(#bg-grad)"/>
+  
+  <!-- Subtle Grid Pattern -->
+  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <line x1="50" y1="0" x2="50" y2="500"/>
+    <line x1="150" y1="0" x2="150" y2="500"/>
+    <line x1="250" y1="0" x2="250" y2="500"/>
+    <line x1="350" y1="0" x2="350" y2="500"/>
+    <line x1="450" y1="0" x2="450" y2="500"/>
+    <line x1="550" y1="0" x2="550" y2="500"/>
+    <line x1="650" y1="0" x2="650" y2="500"/>
+    <line x1="750" y1="0" x2="750" y2="500"/>
+    <line x1="0" y1="70" x2="800" y2="70"/>
+    <line x1="0" y1="170" x2="800" y2="170"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="370" x2="800" y2="370"/>
+    <line x1="0" y1="470" x2="800" y2="470"/>
+  </g>
+
+  <!-- Glowing background ambient orbs -->
+  <circle cx="200" cy="200" r="140" fill="#3b82f6" fill-opacity="0.12" filter="url(#glow-p)"/>
+  <circle cx="600" cy="300" r="150" fill="#14b8a6" fill-opacity="0.12" filter="url(#glow-p)"/>
+
+  <!-- Connecting Pipeline Data Streams -->
+  <path d="M120 250 C 200 160, 240 160, 310 250 C 380 340, 440 340, 510 250 C 580 160, 620 160, 690 250" stroke="url(#primary-grad)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M120 250 C 200 340, 240 340, 310 250 C 380 160, 440 160, 510 250 C 580 340, 620 340, 690 250" stroke="url(#accent-grad)" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- Left Source Node: Ingestion / Scrapers -->
+  <g transform="translate(70, 190)">
+    <rect width="110" height="120" rx="16" fill="url(#card-grad)" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
+    <circle cx="55" cy="42" r="22" fill="#3b82f6" fill-opacity="0.2"/>
+    <path d="M46 42 L55 33 L64 42 M55 35 L55 52" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="55" y="80" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="12" font-weight="700" text-anchor="middle">Async Ingest</text>
+    <text x="55" y="98" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="500" text-anchor="middle">arXiv • GitHub</text>
+  </g>
+
+  <!-- Middle Left Node: Audit & Raw SQLite -->
+  <g transform="translate(260, 190)">
+    <rect width="115" height="120" rx="16" fill="url(#card-grad)" stroke="#8b5cf6" stroke-width="1.5" stroke-opacity="0.6"/>
+    <circle cx="57" cy="42" r="22" fill="#8b5cf6" fill-opacity="0.2"/>
+    <!-- Database Icon -->
+    <ellipse cx="57" cy="35" rx="14" ry="4" stroke="#c084fc" stroke-width="2" fill="none"/>
+    <path d="M43 35 v12 c0 2.2 6.3 4 14 4 s14 -1.8 14 -4 v-12" stroke="#c084fc" stroke-width="2" fill="none"/>
+    <text x="57" y="80" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="12" font-weight="700" text-anchor="middle">Audit Vault</text>
+    <text x="57" y="98" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="500" text-anchor="middle">Raw DB • SQLite</text>
+  </g>
+
+  <!-- Middle Right Node: LLM Fallback Orchestrator -->
+  <g transform="translate(455, 190)">
+    <rect width="120" height="120" rx="16" fill="url(#card-grad)" stroke="#14b8a6" stroke-width="1.5" stroke-opacity="0.6"/>
+    <circle cx="60" cy="42" r="22" fill="#14b8a6" fill-opacity="0.2"/>
+    <!-- AI Brain / Chain Icon -->
+    <path d="M50 42 C50 36 55 33 60 33 C65 33 70 36 70 42 C70 47 65 50 60 50 C55 50 50 47 50 42 Z" stroke="#2dd4bf" stroke-width="2" fill="none"/>
+    <circle cx="60" cy="42" r="4" fill="#2dd4bf"/>
+    <text x="60" y="80" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="12" font-weight="700" text-anchor="middle">LLM Extractor</text>
+    <text x="60" y="98" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="500" text-anchor="middle">Fallback Chains</text>
+  </g>
+
+  <!-- Right Target Node: Google Sheets / Knowledge Graph Output -->
+  <g transform="translate(640, 190)">
+    <rect width="115" height="120" rx="16" fill="url(#card-grad)" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
+    <circle cx="57" cy="42" r="22" fill="#10b981" fill-opacity="0.2"/>
+    <!-- Sheets / Export Icon -->
+    <rect x="47" y="32" width="20" height="20" rx="3" stroke="#34d399" stroke-width="2" fill="none"/>
+    <line x1="47" y1="41" x2="67" y2="41" stroke="#34d399" stroke-width="1.5"/>
+    <line x1="57" y1="32" x2="57" y2="52" stroke="#34d399" stroke-width="1.5"/>
+    <text x="57" y="80" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sheets Export</text>
+    <text x="57" y="98" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10" font-weight="500" text-anchor="middle">Cloud Sync</text>
+  </g>
+
+  <!-- Data Pulse Glowing Nodes along path -->
+  <circle cx="215" cy="205" r="7" fill="#3b82f6" filter="url(#glow-node)"/>
+  <circle cx="410" cy="295" r="7" fill="#8b5cf6" filter="url(#glow-node)"/>
+  <circle cx="600" cy="205" r="7" fill="#14b8a6" filter="url(#glow-node)"/>
+
+  <!-- Top Badges / Tags Bar -->
+  <g transform="translate(230, 45)">
+    <rect width="340" height="42" rx="21" fill="#1e293b" fill-opacity="0.8" stroke="rgba(255,255,255,0.1)"/>
+    <circle cx="25" cy="21" r="5" fill="#10b981"/>
+    <text x="40" y="26" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="700">GraphOne AI Intelligence Pipeline</text>
+  </g>
+
+  <!-- Bottom Metric Banner -->
+  <g transform="translate(180, 415)">
+    <rect width="440" height="44" rx="12" fill="#0f172a" fill-opacity="0.8" stroke="rgba(255,255,255,0.08)"/>
+    <text x="60" y="27" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="11" font-weight="600" text-anchor="middle">ASYNC RATE-LIMITING</text>
+    <text x="145" y="27" fill="rgba(255,255,255,0.2)">|</text>
+    <text x="220" y="27" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="11" font-weight="600" text-anchor="middle">ZERO DATA LOSS DLQ</text>
+    <text x="295" y="27" fill="rgba(255,255,255,0.2)">|</text>
+    <text x="375" y="27" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="11" font-weight="600" text-anchor="middle">100% AUDIT TRAIL</text>
+  </g>
+</svg>
