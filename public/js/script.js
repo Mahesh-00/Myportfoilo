@@ -1,10 +1,10 @@
 /**
- * Doddimidi Mahesh - Interactive Portfolio Engine
+ * Doddimidi Mahesh - Data Analyst Portfolio Script
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // DOM Elements
-  const typedText = document.getElementById('typed-text');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const menuToggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
   const themeToggle = document.getElementById('theme-toggle');
@@ -15,196 +15,121 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectModal = document.getElementById('project-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
   const modalBodyContent = document.getElementById('modal-body-content');
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
   const navItems = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id], main[id]');
+  let lastFocusedElement = null;
 
   /* --------------------------------------------------------------------------
-     1. Interactive Neural Mesh / Constellation Canvas
+     1. Subtle Decorative Data-Themed Background Canvas
      -------------------------------------------------------------------------- */
-  const canvas = document.getElementById('particles');
+  const canvas = document.getElementById('data-canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-    let dpr = window.devicePixelRatio || 1;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let nodes = [];
+    let animFrameId = null;
 
-    let particles = [];
-    const maxParticles = Math.min(65, Math.floor(window.innerWidth / 20));
-    const connectionDistance = 140;
-
-    let mouse = { x: null, y: null, radius: 150 };
-
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
-    window.addEventListener('mouseout', () => {
-      mouse.x = null;
-      mouse.y = null;
-    });
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.7;
-        this.vy = (Math.random() - 0.5) * 0.7;
-        this.radius = Math.random() * 2 + 1;
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > width) this.vx *= -1;
-        if (this.y < 0 || this.y > height) this.vy *= -1;
-
-        // Subtle mouse interaction
-        if (mouse.x !== null && mouse.y !== null) {
-          const dx = mouse.x - this.x;
-          const dy = mouse.y - this.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < mouse.radius) {
-            const force = (mouse.radius - dist) / mouse.radius;
-            this.x -= (dx / dist) * force * 1.2;
-            this.y -= (dy / dist) * force * 1.2;
-          }
-        }
-      }
-
-      draw() {
-        const isLight = document.body.classList.contains('light');
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = isLight ? 'rgba(37, 99, 235, 0.5)' : 'rgba(59, 130, 246, 0.7)';
-        ctx.fill();
-      }
-    }
-
-    function initCanvas() {
-      dpr = window.devicePixelRatio || 1;
-      width = canvas.width = window.innerWidth * dpr;
-      height = canvas.height = window.innerHeight * dpr;
-      ctx.scale(dpr, dpr);
+    function setupCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      particles = [];
-      for (let i = 0; i < maxParticles; i++) {
-        particles.push(new Particle());
-      }
+      const count = Math.min(28, Math.max(12, Math.floor(width / 55)));
+      nodes = Array.from({ length: count }, (_, idx) => ({
+        x: (width / Math.max(count - 1, 1)) * idx,
+        baseY: height * (0.28 + Math.sin(idx * 0.7) * 0.14 + (idx % 3) * 0.08),
+        phase: idx * 0.55,
+        speed: 0.012 + (idx % 4) * 0.003,
+      }));
     }
 
-    function connectParticles() {
+    function drawBackground() {
       const isLight = document.body.classList.contains('light');
-      const lineColor = isLight ? '37, 99, 235' : '96, 165, 250';
-
-      for (let a = 0; a < particles.length; a++) {
-        for (let b = a + 1; b < particles.length; b++) {
-          const dx = particles[a].x - particles[b].x;
-          const dy = particles[a].y - particles[b].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < connectionDistance) {
-            const opacity = (1 - dist / connectionDistance) * 0.25;
-            ctx.strokeStyle = `rgba(${lineColor}, ${opacity})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(particles[a].x, particles[a].y);
-            ctx.lineTo(particles[b].x, particles[b].y);
-            ctx.stroke();
-          }
-        }
-
-        // Connect with mouse
-        if (mouse.x !== null && mouse.y !== null) {
-          const dx = particles[a].x - mouse.x;
-          const dy = particles[a].y - mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < connectionDistance) {
-            const opacity = (1 - dist / connectionDistance) * 0.35;
-            ctx.strokeStyle = `rgba(${lineColor}, ${opacity})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(particles[a].x, particles[a].y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
-    function animateCanvas() {
       ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
-        particles[i].draw();
+
+      // Subtle data grid
+      ctx.strokeStyle = isLight ? 'rgba(37, 99, 235, 0.045)' : 'rgba(59, 130, 246, 0.06)';
+      ctx.lineWidth = 1;
+      const step = 72;
+      for (let x = 0; x < width; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
       }
-      connectParticles();
-      requestAnimationFrame(animateCanvas);
-    }
-
-    initCanvas();
-    animateCanvas();
-    window.addEventListener('resize', initCanvas);
-  }
-
-  /* --------------------------------------------------------------------------
-     2. Typing Text Effect
-     -------------------------------------------------------------------------- */
-  const phrases = [
-    'AI & Machine Learning Systems.',
-    'Fault-Tolerant Data Pipelines.',
-    'Intelligent LLM Workflows.',
-    'Predictive & Distributed Analytics.',
-  ];
-  let phraseIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-
-  function typeEffect() {
-    if (!typedText) return;
-    const currentPhrase = phrases[phraseIdx];
-
-    if (!isDeleting) {
-      typedText.textContent = currentPhrase.slice(0, charIdx + 1);
-      charIdx++;
-      if (charIdx === currentPhrase.length) {
-        isDeleting = true;
-        setTimeout(typeEffect, 1400);
-        return;
+      for (let y = 0; y < height; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
       }
-    } else {
-      typedText.textContent = currentPhrase.slice(0, charIdx - 1);
-      charIdx--;
-      if (charIdx === 0) {
-        isDeleting = false;
-        phraseIdx = (phraseIdx + 1) % phrases.length;
+
+      // Subtle animated trend series
+      if (nodes.length > 1) {
+        ctx.beginPath();
+        nodes.forEach((node, i) => {
+          const y = node.baseY + (prefersReducedMotion ? 0 : Math.sin(node.phase) * 14);
+          if (i === 0) ctx.moveTo(node.x, y);
+          else ctx.lineTo(node.x, y);
+        });
+        ctx.strokeStyle = isLight ? 'rgba(13, 148, 136, 0.18)' : 'rgba(20, 184, 166, 0.2)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        nodes.forEach((node) => {
+          const y = node.baseY + (prefersReducedMotion ? 0 : Math.sin(node.phase) * 14);
+          ctx.beginPath();
+          ctx.arc(node.x, y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = isLight ? 'rgba(37, 99, 235, 0.22)' : 'rgba(59, 130, 246, 0.28)';
+          ctx.fill();
+          if (!prefersReducedMotion) node.phase += node.speed;
+        });
+      }
+
+      if (!prefersReducedMotion) {
+        animFrameId = requestAnimationFrame(drawBackground);
       }
     }
 
-    setTimeout(typeEffect, isDeleting ? 40 : 80);
-  }
-  typeEffect();
-
-  /* --------------------------------------------------------------------------
-     3. Scrollspy & Reveal Animations
-     -------------------------------------------------------------------------- */
-  function revealOnScroll() {
-    document.querySelectorAll('.reveal').forEach((item) => {
-      const rect = item.getBoundingClientRect();
-      if (rect.top < window.innerHeight - 60) {
-        item.classList.add('visible');
-      }
+    setupCanvas();
+    drawBackground();
+    window.addEventListener('resize', () => {
+      setupCanvas();
+      if (prefersReducedMotion) drawBackground();
     });
+  }
 
-    // Scrollspy
-    let currentSection = '';
+  /* --------------------------------------------------------------------------
+     2. Scroll Reveal & Scrollspy
+     -------------------------------------------------------------------------- */
+  const revealElements = document.querySelectorAll('.reveal');
+  if (prefersReducedMotion) {
+    revealElements.forEach((el) => el.classList.add('visible'));
+  } else if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('visible'));
+  }
+
+  function updateScrollspy() {
+    let currentSection = 'home';
     sections.forEach((section) => {
-      const sectionTop = section.offsetTop - 120;
+      const sectionTop = section.offsetTop - 130;
       if (window.pageYOffset >= sectionTop) {
         currentSection = section.getAttribute('id');
       }
@@ -218,8 +143,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  window.addEventListener('scroll', revealOnScroll);
-  revealOnScroll();
+  window.addEventListener('scroll', updateScrollspy, { passive: true });
+  updateScrollspy();
+
+  /* --------------------------------------------------------------------------
+     3. Count-Up Numbers (Real Figures Only)
+     -------------------------------------------------------------------------- */
+  const countUpEls = document.querySelectorAll('.count-up');
+
+  function formatCount(value, decimals, suffix = '') {
+    const fixed = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toLocaleString('en-US');
+    return `${fixed}${suffix}`;
+  }
+
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.target || '0');
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const suffix = el.dataset.suffix || '';
+
+    if (prefersReducedMotion) {
+      el.textContent = formatCount(target, decimals, suffix);
+      return;
+    }
+
+    const duration = 1100;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = formatCount(target * eased, decimals, suffix);
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = formatCount(target, decimals, suffix);
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const countObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            countObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    countUpEls.forEach((el) => countObserver.observe(el));
+  } else {
+    countUpEls.forEach((el) => animateCount(el));
+  }
 
   /* --------------------------------------------------------------------------
      4. Theme Toggle & LocalStorage Persistence
@@ -227,215 +206,232 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('mahesh-portfolio-theme');
   if (savedTheme === 'light') {
     document.body.classList.add('light');
-    if (themeToggle) themeToggle.innerHTML = '<span class="theme-icon">🌙</span>';
+    if (themeToggle) themeToggle.innerHTML = '<span class="theme-icon" aria-hidden="true">🌙</span>';
   }
 
   themeToggle?.addEventListener('click', () => {
     document.body.classList.toggle('light');
     const isLight = document.body.classList.contains('light');
     localStorage.setItem('mahesh-portfolio-theme', isLight ? 'light' : 'dark');
-    themeToggle.innerHTML = `<span class="theme-icon">${isLight ? '🌙' : '☀️'}</span>`;
+    themeToggle.innerHTML = `<span class="theme-icon" aria-hidden="true">${isLight ? '🌙' : '☀️'}</span>`;
   });
 
   /* --------------------------------------------------------------------------
      5. Mobile Navigation Menu
      -------------------------------------------------------------------------- */
+  function setMenuOpen(isOpen) {
+    navLinks?.classList.toggle('open', isOpen);
+    menuToggle?.setAttribute('aria-expanded', String(isOpen));
+  }
+
   menuToggle?.addEventListener('click', () => {
-    navLinks?.classList.toggle('open');
+    const isOpen = !navLinks?.classList.contains('open');
+    setMenuOpen(isOpen);
   });
 
   document.querySelectorAll('.nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks?.classList.remove('open');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
   });
 
   document.addEventListener('click', (e) => {
     if (!navLinks?.contains(e.target) && !menuToggle?.contains(e.target)) {
-      navLinks?.classList.remove('open');
+      setMenuOpen(false);
     }
   });
 
   /* --------------------------------------------------------------------------
-     6. Project Category Filter
+     6. Zippto Interactive City Chart (Real Data from reports/unit_economics_city.csv)
      -------------------------------------------------------------------------- */
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+  const zipptoCityData = [
+    { city: 'Bengaluru', orders: 10070, density: 44.96, cm: -1.77 },
+    { city: 'Mumbai', orders: 8973, density: 40.06, cm: -9.41 },
+    { city: 'Gurugram', orders: 5239, density: 23.39, cm: -50.65 },
+    { city: 'Hyderabad', orders: 5061, density: 22.59, cm: -52.14 },
+  ];
 
-      const filterValue = btn.getAttribute('data-filter');
+  const zipptoChartContainer = document.getElementById('zippto-interactive-chart');
+  const chartToggleBtns = document.querySelectorAll('.chart-toggle-btn');
 
-      projectCards.forEach((card) => {
-        const categories = card.getAttribute('data-category') || '';
-        if (filterValue === 'all' || categories.includes(filterValue)) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          }, 10);
+  function renderZipptoChart(metric = 'orders') {
+    if (!zipptoChartContainer) return;
+
+    const maxVal =
+      metric === 'orders'
+        ? 10070
+        : metric === 'density'
+          ? 50
+          : 55;
+
+    zipptoChartContainer.innerHTML = zipptoCityData
+      .map((row) => {
+        let pct = 0;
+        let displayVal = '';
+        let barClass = 'zippto-bar-fill';
+
+        if (metric === 'orders') {
+          pct = (row.orders / maxVal) * 100;
+          displayVal = `${row.orders.toLocaleString('en-US')} orders`;
+        } else if (metric === 'density') {
+          pct = (row.density / maxVal) * 100;
+          displayVal = `${row.density.toFixed(2)} / night`;
         } else {
-          card.style.opacity = '0';
-          card.style.transform = 'scale(0.95)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 200);
+          pct = (Math.abs(row.cm) / maxVal) * 100;
+          displayVal = `-\u20B9${Math.abs(row.cm).toFixed(2)}`;
+          barClass += ' negative';
         }
-      });
+
+        return `
+          <div class="zippto-bar-row">
+            <div class="zippto-bar-meta">
+              <span class="zippto-city">${row.city}</span>
+              <span class="zippto-value">${displayVal}</span>
+            </div>
+            <div class="zippto-bar-track">
+              <div class="${barClass}" style="width: ${Math.max(pct, 6).toFixed(1)}%"></div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  chartToggleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      chartToggleBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderZipptoChart(btn.dataset.metric || 'orders');
     });
   });
 
+  renderZipptoChart('orders');
+
   /* --------------------------------------------------------------------------
-     7. Project Architecture & Deep-Dive Modals
+     7. Project Case Study Modals (Problem, Data, Approach, Insights, Tools)
      -------------------------------------------------------------------------- */
-  const projectDetailsData = {
-    graphone: {
-      title: 'GraphOne / FrontierAtlas AI Ingestion Pipeline',
-      subtitle: 'Fault-Tolerant Async Ingestion & LLM Intelligence Graph',
-      github: 'https://github.com/Mahesh-00/GraphonePipeline',
-      architecture: `[Source Registry: config.py]
-      │
-      ▼
-[Async Scrapers (aiohttp + Playwright)]
-  ├─ ArxivScraper (Real arXiv API & GitHub API)
-  ├─ DirectoryScraper (Startups / Products)
-  ├─ NewsListingScraper + ArticleFetcher
-  └─ JobListingScraper
-      │ (Rate-Limited, Jittered Backoff, 429-Aware)
-      ▼
-[Raw Documents Audit Vault (SQLite)]
-      │
-      ▼
-[LLM Extraction Fallback Chain & DLQ]
-      │
-      ▼
-[Structured Knowledge Records] ──► [Google Sheets Cloud Exporter]`,
-      description:
-        'GraphOne is a production-oriented intelligence graph pipeline built for the AI Engineer ecosystem. It ingests research papers, startups, products, and news with zero fabrication guarantees.',
-      features: [
-        'End-to-End arXiv & GitHub scrapers with rate-limiting, jitter, and automatic exponential backoff.',
-        'Playwright integration for dynamic JavaScript-rendered sources and anti-bot mitigation.',
-        'Zero Data Loss: Every extracted record traces back to an immutable raw_documents table in SQLite.',
-        'Multi-tier LLM fallback chain with Dead-Letter Queues (DLQ) for failed extractions.',
-        'Automated Google Sheets export layer with Google Cloud Service Account IAM integration.',
-        'Comprehensive unit test coverage with pytest requiring no external live API keys.',
+  const caseStudies = {
+    zippto: {
+      title: 'Zippto Night Owl Analysis',
+      subtitle: 'Business Impact, Customer Behaviour & Unit Economics',
+      github: 'https://github.com/Mahesh-00/zippto-night-owl-analysis',
+      demo: 'https://zippto-night-owl-analysis-xnffkw7pzbmqszrvm7ar3n.streamlit.app/',
+      problem:
+        'Zippto launched 00:00–04:00 IST ("Night Owl") delivery across 16 night-enabled dark stores alongside a 42,000-user free-delivery A/B test. The CFO raised concerns about night-time losses while the Growth team hypothesized habit formation.',
+      data:
+        'Reconciled 340,249 raw order rows across Bengaluru, Mumbai, Gurugram, and Hyderabad into 325,642 unique base orders (316,981 delivered, 8,661 cancelled) over Weeks 1–16, stored in a normalized 8-table MySQL and TiDB Cloud schema.',
+      approach:
+        'Built a reproducible data cleaning pipeline (UTC/IST normalization, city standardization, deduplication, QA/refund separation), answered 12 business questions in SQL and Python, modeled unit economics across 896 store-nights, evaluated the 42,000-user A/B test, and deployed a 12-page Streamlit BI dashboard.',
+      insights: [
+        'Night orders accounted for 16.89% of post-launch volume (29,343 of 173,726 orders) with an 85.72% customer repeat rate.',
+        'Overall Night Contribution Margin was -\u20B9631,513.43 (-\u20B921.52/order); break-even requires 47.22 orders/store-night vs 32.75 actual.',
+        'Bengaluru (44.96 orders/night, -\u20B91.77 CM/order) and Mumbai (40.06, -\u20B99.41) are near break-even, whereas Gurugram (-\u20B950.65) and Hyderabad (-\u20B952.14) drive most losses.',
+        'Free-delivery A/B test lifted night orders/user by +14.86% (p = 1.66e-10) but cut variable CM/order by -39.89% and showed novelty decay from +36.57% (Week 9) to -0.03% (Week 16).',
       ],
-      techStack: ['Python 3.11+', 'AsyncIO', 'Playwright', 'aiohttp', 'SQLite', 'Google Sheets API', 'PyTest'],
-    },
-    voice: {
-      title: 'Voice Translator',
-      subtitle: 'Real-Time Neural Speech-to-Speech Translation Flow',
-      github: 'https://github.com/Mahesh-00',
-      architecture: `[Microphone Stream] ──► [SpeechRecognition Engine]
-                              │
-                              ▼
-                    [Neural Translation Model]
-                              │
-                              ▼
-                     [gTTS / Audio Synth] ──► [Speaker Output]`,
-      description:
-        'A full-pipeline speech translation interface that listens to multi-language voice streams, converts speech to tokenized text, executes neural translation, and plays synthesized speech.',
-      features: [
-        'Real-time streaming speech recognition with noise suppression.',
-        'Multi-lingual translation support across major international languages.',
-        'Low-latency text-to-speech audio rendering.',
-      ],
-      techStack: ['Python', 'SpeechRecognition', 'gTTS', 'PyTorch', 'FastAPI'],
-    },
-    farm: {
-      title: 'Farm to Market',
-      subtitle: 'Direct Agricultural Marketplace & Fair Price Discovery',
-      github: 'https://github.com/Mahesh-00',
-      architecture: `[Farmer Dashboard] ──┐
-                      ├──► [Marketplace Core Engine] ──► [Buyer Mandis]
-[Government Pricing] ─┘`,
-      description:
-        'A comprehensive digital platform designed to empower agricultural producers with transparent market pricing, direct buyer negotiations, and real-time inventory listings.',
-      features: [
-        'Direct farmer-to-buyer listing and order management.',
-        'Fair pricing benchmarks to eliminate predatory middleman cuts.',
-        'Responsive web interface optimized for low-bandwidth mobile devices.',
-      ],
-      techStack: ['Node.js', 'Express', 'JavaScript', 'SQL / MongoDB', 'REST APIs'],
-    },
-    movie: {
-      title: 'Movie Recommendation Engine',
-      subtitle: 'Collaborative Filtering on Snowflake & PySpark',
-      github: 'https://github.com/Mahesh-00',
-      architecture: `[User Interaction Logs] ──► [Snowflake Data Warehouse]
-                                     │
-                                     ▼
-                     [PySpark Matrix Factorization (ALS)]
-                                     │
-                                     ▼
-                     [Top-K Personalized Recommendation API]`,
-      description:
-        'Large-scale movie recommendation system operating on high-cardinality ratings data stored in Snowflake and transformed with PySpark alternating least squares (ALS).',
-      features: [
-        'Distributed user-item collaborative filtering model.',
-        'Cloud data warehousing integration with Snowflake SQL queries.',
-        'Real-time top-K recommendation scoring and cold-start handling.',
-      ],
-      techStack: ['PySpark', 'Snowflake DW', 'Python', 'SQL', 'Scikit-Learn'],
+      tools: ['Python', 'SQL', 'MySQL', 'TiDB Cloud', 'Pandas', 'SciPy', 'Streamlit', 'Plotly'],
     },
     sales: {
-      title: 'Sales Analytics & Forecasting',
-      subtitle: 'Business Intelligence & Predictive Revenue Dashboards',
-      github: 'https://github.com/Mahesh-00',
-      architecture: `[Sales Transactions] ──► [PySpark / Pandas ETL]
-                                     │
-                                     ▼
-                    [Cohort & Revenue Forecasting]
-                                     │
-                                     ▼
-                   [Executive Matplotlib/Seaborn Dashboards]`,
-      description:
-        'An analytics workflow evaluating commercial sales trajectories, customer retention cohorts, and forecasting seasonal demand spikes.',
-      features: [
-        'Automated ETL pipelines processing multi-gigabyte transaction datasets.',
-        'Customer lifetime value (CLV) and retention cohort matrices.',
-        'High-resolution visual dashboards for executive reporting.',
+      title: 'Sales Report Generation and Analytics',
+      subtitle: 'Automated Transactional Reporting Pipeline',
+      problem:
+        'Manual aggregation of transactional sales records slows down product and category performance tracking for business teams.',
+      data:
+        'Multi-dimensional transactional sales data covering product lines, categories, and revenue figures.',
+      approach:
+        'Built an analytics pipeline using Apache Spark, PySpark, and Pandas to clean transactional records, compute key revenue metrics, and generate automated visual reports with Matplotlib.',
+      insights: [
+        'Automated calculation of core revenue KPIs across products and categories.',
+        'Generated repeatable visual dashboards to highlight top-performing categories and revenue trends.',
       ],
-      techStack: ['Python', 'PySpark', 'Pandas', 'Matplotlib', 'Seaborn'],
+      tools: ['Apache Spark', 'PySpark', 'Pandas', 'Matplotlib'],
+    },
+    graphone: {
+      title: 'GraphOne Pipeline',
+      subtitle: 'Fault-Tolerant Async AI Data Ingestion Pipeline',
+      github: 'https://github.com/Mahesh-00/GraphonePipeline',
+      problem:
+        'Tracking AI startups, products, research papers, jobs, and news across heterogeneous web sources requires resilient scraping, deduplication, and structured extraction.',
+      data:
+        'Unstructured web pages, feeds, and APIs covering AI startups, products, research papers (arXiv), job listings, and news articles.',
+      approach:
+        'Built an asynchronous Python pipeline using aiohttp and Playwright scrapers, canonical URL hashing with 24-hour freshness filtering, a multi-tier LLM fallback chain with retry/backoff and dead-letter queuing, deterministic entity resolution, and SQLite (aiosqlite) persistence (note: repository code uses SQLite via aiosqlite).',
+      insights: [
+        'Multi-tier LLM fallback with exponential backoff and jitter prevents single-provider rate-limit bottlenecks.',
+        'Dead-letter queuing and raw document storage preserve failed records for inspection and replay.',
+        'Freshness filtering and URL hashing avoid duplicate LLM extraction calls.',
+      ],
+      tools: ['Python', 'AsyncIO', 'Playwright', 'SQLite (aiosqlite)', 'LLM Orchestration', 'PyTest'],
+    },
+    voice: {
+      title: 'Real-Time Voice Translator',
+      subtitle: 'Multilingual Speech-to-Speech Pipeline',
+      problem:
+        'Communicating across languages in real time requires low-friction conversion from spoken audio to translated speech.',
+      data:
+        'Live spoken audio streams across multiple supported languages.',
+      approach:
+        'Developed an offline/online multilingual voice translator chaining speech-to-text recognition, language translation, and text-to-speech synthesis in Python.',
+      insights: [
+        'Unified speech recognition, translation, and audio playback into a single streamlined workflow.',
+        'Supports both online and offline translation modes depending on connectivity.',
+      ],
+      tools: ['Python', 'Speech-to-Text APIs', 'Translation', 'Text-to-Speech'],
     },
   };
 
   function openModal(projectId) {
-    const data = projectDetailsData[projectId];
+    const data = caseStudies[projectId];
     if (!data || !modalBodyContent || !projectModal) return;
+
+    lastFocusedElement = document.activeElement;
+
+    const linksHtml = [
+      data.github
+        ? `<a href="${data.github}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub Repo</a>`
+        : '',
+      data.demo
+        ? `<a href="${data.demo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo</a>`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('');
 
     modalBodyContent.innerHTML = `
       <div class="modal-header">
-        <h2>${data.title}</h2>
+        <h2 id="modal-title">${data.title}</h2>
         <p class="modal-subtitle">${data.subtitle}</p>
       </div>
       <div class="modal-body">
-        <p>${data.description}</p>
-
-        <h4>System Architecture</h4>
-        <pre class="arch-flow-box"><code>${data.architecture}</code></pre>
-
-        <h4>Key Engineering Highlights</h4>
-        <ul class="modal-feature-list">
-          ${data.features.map((f) => `<li>${f}</li>`).join('')}
-        </ul>
-
-        <h4>Technologies Used</h4>
-        <div class="project-tags">
-          ${data.techStack.map((t) => `<span class="tech-tag highlight">${t}</span>`).join('')}
+        <div class="case-study-block">
+          <h4>Problem</h4>
+          <p>${data.problem}</p>
+        </div>
+        <div class="case-study-block">
+          <h4>Data</h4>
+          <p>${data.data}</p>
+        </div>
+        <div class="case-study-block">
+          <h4>Approach</h4>
+          <p>${data.approach}</p>
+        </div>
+        <div class="case-study-block">
+          <h4>Insights</h4>
+          <ul class="modal-feature-list">
+            ${data.insights.map((item) => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="case-study-block">
+          <h4>Tools</h4>
+          <div class="project-tags">
+            ${data.tools.map((tool) => `<span class="tech-tag highlight">${tool}</span>`).join('')}
+          </div>
         </div>
       </div>
-      <div class="modal-footer">
-        <a href="${data.github}" target="_blank" rel="noreferrer" class="btn btn-primary btn-sm">
-          <span>View Source on GitHub</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
+      ${linksHtml ? `<div class="modal-footer">${linksHtml}</div>` : ''}
     `;
 
     projectModal.classList.add('active');
     projectModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    modalCloseBtn?.focus();
   }
 
   function closeModal() {
@@ -443,13 +439,14 @@ document.addEventListener('DOMContentLoaded', () => {
     projectModal.classList.remove('active');
     projectModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
   }
 
   document.querySelectorAll('.open-modal-btn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const projectId = btn.getAttribute('data-project');
-      openModal(projectId);
+    btn.addEventListener('click', () => {
+      openModal(btn.getAttribute('data-project'));
     });
   });
 
@@ -465,7 +462,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* --------------------------------------------------------------------------
-     8. Copy Email to Clipboard & Toast Notifications
+     8. Copy Email & Toast Notifications
      -------------------------------------------------------------------------- */
   function showToast(message) {
     const container = document.getElementById('toast-container');
@@ -473,7 +470,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const toast = document.createElement('div');
     toast.className = 'toast';
-    toast.innerHTML = `<span>✨</span><span>${message}</span>`;
+    toast.textContent = message;
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -485,20 +482,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const email = 'maheshpatel.doddimidi@gmail.com';
     try {
       await navigator.clipboard.writeText(email);
-      showToast('Email copied to clipboard!');
-    } catch (err) {
+      showToast('Email copied to clipboard');
+    } catch {
       showToast(`Email: ${email}`);
     }
   });
 
   /* --------------------------------------------------------------------------
-     9. Asynchronous Contact Form Submission
+     9. Web3Forms Contact Form Submission
      -------------------------------------------------------------------------- */
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    const data = new FormData(form);
-    const payload = Object.fromEntries(data.entries());
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
 
     if (formMessage) {
       formMessage.textContent = 'Sending your message...';
@@ -511,43 +508,39 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     try {
-      const response = await fetch('/send-email', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify(payload),
       });
 
-      const responseText = await response.text();
-      let result = {};
-
-      try {
-        result = JSON.parse(responseText);
-      } catch (parseError) {
-        result = { message: responseText || 'Failed to send message' };
-      }
+      const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || 'Failed to send message');
+        throw new Error(result.message || 'Failed to send message. Please try emailing directly.');
       }
 
       if (formMessage) {
-        formMessage.textContent = 'Message sent successfully! Mahesh will get back to you soon.';
+        formMessage.textContent = 'Message sent successfully. Thank you for reaching out.';
         formMessage.className = 'form-message success';
       }
-      showToast('Message sent successfully!');
+      showToast('Message sent successfully');
       form.reset();
     } catch (error) {
       if (formMessage) {
-        formMessage.textContent = error.message || 'Failed to send message';
+        formMessage.textContent = error.message || 'Failed to send message. Please email maheshpatel.doddimidi@gmail.com directly.';
         formMessage.className = 'form-message error';
       }
-      showToast('Error sending message');
+      showToast('Could not send message');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = `
           <span>Send Message</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
         `;
       }
     }
