@@ -349,16 +349,17 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     sales: {
       title: 'Sales Report Generation and Analytics',
-      subtitle: 'Automated Transactional Reporting Pipeline',
+      subtitle: 'PySpark & Pandas Sales Reporting Pipeline',
+      github: 'https://github.com/Mahesh-00/Sales-Report-Generation-and-Analytics-using-Apache-Spark',
       problem:
-        'Manual aggregation of transactional sales records slows down product and category performance tracking for business teams.',
+        'Aggregating product and category-level sales metrics into repeatable revenue reports and charts.',
       data:
-        'Multi-dimensional transactional sales data covering product lines, categories, and revenue figures.',
+        '100 generated sales records across 5 products (laptop, phone, tablet, headphones, smartwatch) and 2 categories (electronics, accessories) with price and quantity.',
       approach:
-        'Built an analytics pipeline using Apache Spark, PySpark, and Pandas to clean transactional records, compute key revenue metrics, and generate automated visual reports with Matplotlib.',
+        'Built a PySpark and Pandas pipeline that computes revenue (price * quantity), calculates average revenue per category, aggregates product revenue, category revenue, and top products by quantity, exports product_sales.csv, and generates Matplotlib bar/line and pie charts.',
       insights: [
-        'Automated calculation of core revenue KPIs across products and categories.',
-        'Generated repeatable visual dashboards to highlight top-performing categories and revenue trends.',
+        'Combines Pandas category averages with PySpark groupBy aggregations for revenue and unit volume.',
+        'Exports summary product sales to product_sales.csv alongside visual distribution charts.',
       ],
       tools: ['Apache Spark', 'PySpark', 'Pandas', 'Matplotlib'],
     },
