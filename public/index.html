@@ -289,26 +289,61 @@
     <section id="projects" class="section container reveal">
       <div class="section-heading">
         <p class="eyebrow">Selected Projects</p>
-        <h2>Analytics, data pipelines &amp; applied systems</h2>
+        <h2>Analytics, data engineering, AI &amp; web projects</h2>
+      </div>
+
+      <!-- Project Category Filters -->
+      <div class="project-filters" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
+        <button type="button" class="filter-btn" data-filter="data-analysis">Data Analysis</button>
+        <button type="button" class="filter-btn" data-filter="data-engineering">Data Engineering</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI</button>
+        <button type="button" class="filter-btn" data-filter="web">Web</button>
       </div>
 
       <div class="projects-grid">
         <!-- Featured Project 1: Zippto Night Owl Analysis -->
-        <article class="card project-card featured-project">
+        <article class="card project-card featured-project" data-category="data-analysis data-engineering">
           <div class="featured-ribbon">Featured Case Study</div>
-          <div class="zippto-chart-panel">
-            <div class="chart-panel-header">
-              <div>
-                <h4>Night Delivery Performance by City</h4>
-                <p class="chart-source-note">Source: <code>reports/unit_economics_city.csv</code> (29,343 night orders)</p>
+          <div class="zippto-visual-col">
+            <div class="project-image-wrapper zippto-screenshot-wrap">
+              <span class="preview-label real">Live Dashboard Screenshot</span>
+              <img src="/images/zippto-dashboard.png" alt="Zippto Night Owl Analysis Streamlit Executive Overview screenshot" loading="lazy" decoding="async" />
+            </div>
+
+            <div class="zippto-kpi-strip">
+              <div class="zippto-kpi">
+                <strong>316,981</strong>
+                <span>Delivered Orders</span>
               </div>
-              <div class="chart-metric-toggle" role="group" aria-label="Switch Zippto chart metric">
-                <button type="button" class="chart-toggle-btn active" data-metric="orders">Night Orders</button>
-                <button type="button" class="chart-toggle-btn" data-metric="density">Orders / Store-Night</button>
-                <button type="button" class="chart-toggle-btn" data-metric="cm">CM / Order (&#8377;)</button>
+              <div class="zippto-kpi">
+                <strong>16.89%</strong>
+                <span>Night Order Share</span>
+              </div>
+              <div class="zippto-kpi">
+                <strong>85.72%</strong>
+                <span>Night Repeat Rate</span>
+              </div>
+              <div class="zippto-kpi">
+                <strong>-&#8377;21.52</strong>
+                <span>Night CM / Order</span>
               </div>
             </div>
-            <div id="zippto-interactive-chart" class="zippto-bars" aria-live="polite"></div>
+
+            <div class="zippto-chart-panel">
+              <div class="chart-panel-header">
+                <div>
+                  <h4>Night Delivery Performance by City</h4>
+                  <p class="chart-source-note">Source: <code>reports/unit_economics_city.csv</code> (29,343 night orders)</p>
+                </div>
+                <div class="chart-metric-toggle" role="group" aria-label="Switch Zippto chart metric">
+                  <button type="button" class="chart-toggle-btn active" data-metric="orders">Night Orders</button>
+                  <button type="button" class="chart-toggle-btn" data-metric="density">Orders / Store-Night</button>
+                  <button type="button" class="chart-toggle-btn" data-metric="cm">CM / Order (&#8377;)</button>
+                </div>
+              </div>
+              <div id="zippto-interactive-chart" class="zippto-bars" aria-live="polite"></div>
+            </div>
           </div>
 
           <div class="project-body">
@@ -347,9 +382,10 @@
         </article>
 
         <!-- Project 2: Sales Report Generation and Analytics -->
-        <article class="card project-card">
+        <article class="card project-card" data-category="data-analysis data-engineering">
           <div class="project-image-wrapper">
-            <img src="/images/project4.svg" alt="Sales Report Generation and Analytics preview" loading="lazy" decoding="async" />
+            <span class="preview-label">Concept Illustration</span>
+            <img src="/images/project4.svg" alt="Sales Report Generation and Analytics illustration" loading="lazy" decoding="async" />
           </div>
           <div class="project-body">
             <div class="project-header">
@@ -377,9 +413,10 @@
         </article>
 
         <!-- Project 3: GraphOne Pipeline -->
-        <article class="card project-card">
+        <article class="card project-card" data-category="data-engineering ai">
           <div class="project-image-wrapper">
-            <img src="/images/graphone-pipeline.svg" alt="GraphOne Pipeline architecture preview" loading="lazy" decoding="async" />
+            <span class="preview-label">Architecture Diagram</span>
+            <img src="/images/graphone-pipeline.svg" alt="GraphOne Pipeline architecture diagram" loading="lazy" decoding="async" />
           </div>
           <div class="project-body">
             <div class="project-header">
@@ -411,9 +448,10 @@
         </article>
 
         <!-- Project 4: Real-Time Voice Translator -->
-        <article class="card project-card">
+        <article class="card project-card" data-category="ai">
           <div class="project-image-wrapper">
-            <img src="/images/project1.svg" alt="Real-Time Voice Translator preview" loading="lazy" decoding="async" />
+            <span class="preview-label">Concept Illustration</span>
+            <img src="/images/project1.svg" alt="Real-Time Voice Translator illustration" loading="lazy" decoding="async" />
           </div>
           <div class="project-body">
             <div class="project-header">
@@ -434,6 +472,76 @@
 
             <div class="project-actions">
               <button type="button" class="btn btn-primary btn-sm open-modal-btn" data-project="voice">
+                <span>Case Study</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: Farm to Market -->
+        <article class="card project-card" data-category="web">
+          <div class="project-image-wrapper">
+            <span class="preview-label">Concept Illustration</span>
+            <img src="/images/project2.svg" alt="Farm to Market Django platform illustration" loading="lazy" decoding="async" />
+          </div>
+          <div class="project-body">
+            <div class="project-header">
+              <span class="project-type-tag">Web Application (Django)</span>
+              <h3 class="project-title">Farm to Market</h3>
+            </div>
+
+            <p class="project-desc">
+              Django web application where farmers register profiles, publish crops with their own pricing, and display listings in a public farmer and crop directory backed by SQLite.
+            </p>
+
+            <div class="project-tags">
+              <span class="tech-tag highlight">Python</span>
+              <span class="tech-tag highlight">Django</span>
+              <span class="tech-tag">SQLite</span>
+              <span class="tech-tag">HTML Templates</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Mahesh-00/Farm2Markets" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <button type="button" class="btn btn-primary btn-sm open-modal-btn" data-project="farm">
+                <span>Case Study</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: Movie Recommendation Engine -->
+        <article class="card project-card" data-category="data-analysis data-engineering">
+          <div class="project-image-wrapper">
+            <span class="preview-label">Concept Illustration</span>
+            <img src="/images/project3.svg" alt="Movie Recommendation Engine illustration" loading="lazy" decoding="async" />
+          </div>
+          <div class="project-body">
+            <div class="project-header">
+              <span class="project-type-tag">PySpark &amp; Snowflake SQL</span>
+              <h3 class="project-title">Movie Recommendation Engine</h3>
+            </div>
+
+            <p class="project-desc">
+              Analyzes movie ratings in PySpark to rank top-rated titles, popular movies, active users, and genre averages, paired with a Snowflake SQL warehouse script for genre-based recommendations.
+            </p>
+
+            <div class="project-tags">
+              <span class="tech-tag highlight">PySpark</span>
+              <span class="tech-tag highlight">Snowflake SQL</span>
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">Matplotlib</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Mahesh-00/Movie-Recommendation-system" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <button type="button" class="btn btn-primary btn-sm open-modal-btn" data-project="movie">
                 <span>Case Study</span>
               </button>
             </div>

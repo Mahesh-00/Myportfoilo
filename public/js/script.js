@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalBodyContent = document.getElementById('modal-body-content');
   const navItems = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id], main[id]');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
   let lastFocusedElement = null;
 
   /* --------------------------------------------------------------------------
@@ -306,6 +308,23 @@ document.addEventListener('DOMContentLoaded', () => {
   renderZipptoChart('orders');
 
   /* --------------------------------------------------------------------------
+     6b. Project Category Filters
+     -------------------------------------------------------------------------- */
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter') || 'all';
+
+      projectCards.forEach((card) => {
+        const categories = (card.getAttribute('data-category') || '').split(' ');
+        const show = filter === 'all' || categories.includes(filter);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* --------------------------------------------------------------------------
      7. Project Case Study Modals (Problem, Data, Approach, Insights, Tools)
      -------------------------------------------------------------------------- */
   const caseStudies = {
@@ -374,6 +393,38 @@ document.addEventListener('DOMContentLoaded', () => {
         'Supports both online and offline translation modes depending on connectivity.',
       ],
       tools: ['Python', 'Speech-to-Text APIs', 'Translation', 'Text-to-Speech'],
+    },
+    farm: {
+      title: 'Farm to Market',
+      subtitle: 'Farmer-as-Price-Maker Django Web Platform',
+      github: 'https://github.com/Mahesh-00/Farm2Markets',
+      problem:
+        'Farmers often lack a direct digital channel to publish their own crop prices without intermediaries.',
+      data:
+        'Relational SQLite tables storing Django User accounts, Farmer profiles (name, contact, location, email), and Crop listings (name, price, farmer foreign key).',
+      approach:
+        'Built a Django web application with farmer registration and email-based authentication, a farmer directory view, a crop creation form, and a crop listing view joining crops with farmer details.',
+      insights: [
+        'Allows farmers to register accounts and set crop prices directly via create_crop.',
+        'Uses select_related(\'farmer\') in crops_list to display farmer and crop details together.',
+      ],
+      tools: ['Python', 'Django', 'SQLite', 'HTML Templates'],
+    },
+    movie: {
+      title: 'Movie Recommendation Engine',
+      subtitle: 'PySpark Ratings Analysis & Snowflake SQL Queries',
+      github: 'https://github.com/Mahesh-00/Movie-Recommendation-system',
+      problem:
+        'Exploring large movie rating datasets to surface top-rated films, genre trends, and similar-movie recommendations.',
+      data:
+        'rating.csv and movie.csv joined on movieId in PySpark, plus a Snowflake MOVIE table (MOVIE_ID, MOVIE_NAME, GENRE) in RECOMMENDATION_DB.',
+      approach:
+        'Used PySpark DataFrames to compute top-rated movies (>50 ratings), most popular movies, most active users, genre-wise average ratings, user-overlap recommendations (users who rated Toy Story 1995 >= 4), and a Matplotlib bar chart, alongside a Snowflake SQL genre self-join query.',
+      insights: [
+        'Combined distributed PySpark aggregations with Snowflake warehouse SQL setup (REC_WAREHOUSE).',
+        'Visualized top 10 rated movies with average ratings using Matplotlib.',
+      ],
+      tools: ['PySpark', 'Snowflake SQL', 'Pandas', 'Matplotlib'],
     },
   };
 

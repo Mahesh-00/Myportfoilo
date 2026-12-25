@@ -33,20 +33,21 @@
 
 @media (max-width: 900px) {
   .project-card.featured-project {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: span 1;
   }
 
-  .zippto-chart-panel {
+  .zippto-visual-col {
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .zippto-kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .project-card.featured-project {
-    grid-column: span 1;
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .education-grid {
@@ -118,6 +119,24 @@
 }
 
 @media (max-width: 520px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .nav-right {
+    gap: 12px;
+  }
+
+  .zippto-screenshot-wrap {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .zippto-screenshot-wrap img {
+    min-height: 0;
+    height: auto;
+  }
+
   .hero-title {
     font-size: 2.2rem;
   }
